@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliador de Natureza de Ações</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Tela Inicial -->
+        <div id="tela-inicial" class="screen">
+            <div class="header">
+                <h1>🔍 Avaliador de Natureza de Ações</h1>
+                <p class="subtitle">Sistema de análise ética em dois eixos: Gravidade Objetiva vs Ruído Contextual</p>
+            </div>
+            <button class="btn-primary" onclick="iniciarAvaliacao()">Iniciar Avaliação</button>
+        </div>
+
+        <!-- Tela de Perguntas -->
+        <div id="tela-perguntas" class="screen hidden">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="eixo-header">
+                <h2 id="eixo-titulo">EIXO: INTENÇÃO</h2>
+                <p id="eixo-descricao">Analisando a motivação por trás da ação...</p>
+            </div>
+            <div class="pergunta-container">
+                <div class="pergunta-numero" id="pergunta-numero">Questão 1</div>
+                <div class="pergunta-texto" id="pergunta-texto">Texto da pergunta aqui</div>
+                <div class="botoes-resposta">
+                    <button class="btn-resposta btn-sim" onclick="responder(true)">Sim</button>
+                    <button class="btn-resposta btn-nao" onclick="responder(false)">Não</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela de Diagnóstico -->
+        <div id="tela-diagnostico" class="screen hidden">
+            <div class="diagnostico-header">
+                <h1>=== CONCLUSÃO DA ANÁLISE ===</h1>
+            </div>
+            <div class="pontuacao">
+                <div class="pontuacao-item">
+                    <span class="label">Gravidade Objetiva:</span>
+                    <span class="valor" id="gravidade-valor">0 pontos</span>
+                </div>
+                <div class="pontuacao-item">
+                    <span class="label">Ruído Contextual:</span>
+                    <span class="valor" id="ruido-valor">0 pontos</span>
+                </div>
+            </div>
+            <div id="alertas-container" class="alertas hidden">
+                <h3>⚠️  ALERTAS DE CONSISTÊNCIA:</h3>
+                <ul id="alertas-lista"></ul>
+            </div>
+            <div class="diagnostico-quadrante">
+                <div class="quadrante-emoji" id="quadrante-emoji">🔴</div>
+                <h2 id="quadrante-nome">PROBLEMA REAL</h2>
+            </div>
+            <div class="diagnostico-conteudo">
+                <div class="secao">
+                    <h3>Análise:</h3>
+                    <ul id="analise-lista"></ul>
+                </div>
+                <div class="secao">
+                    <h3>Recomendação:</h3>
+                    <ul id="recomendacao-lista"></ul>
+                </div>
+            </div>
+            <button class="btn-primary" onclick="reiniciar()">Nova Avaliação</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
