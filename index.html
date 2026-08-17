@@ -2,77 +2,106 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Avaliador de Natureza de Ações</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Griffith — Avaliador de Natureza</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
-        <!-- Tela Inicial -->
-        <div id="tela-inicial" class="screen">
-            <div class="header">
-                <h1>🔍 Avaliador de Natureza de Ações</h1>
-                <p class="subtitle">Sistema de análise ética em dois eixos: Gravidade Objetiva vs Ruído Contextual</p>
+    <div class="app-container">
+        <header class="chat-header">
+            <div class="header-left">
+                <div class="avatar"><img src="ico.jpg" alt="Foto de Griffith"></div>
+                <div class="contact-info">
+                    <h1 class="contact-name">Griffith</h1>
+                    <span class="contact-status">online</span>
+                </div>
             </div>
-            <button class="btn-primary" onclick="iniciarAvaliacao()">Iniciar Avaliação</button>
-        </div>
+            <button class="icon-btn" type="button" onclick="mostrarInfo()" aria-label="Informações sobre o avaliador" title="Análise ética em dois eixos">
+                <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true"><path d="M11 17h2v-6h-2v6zm1-15C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-11h2V7h-2v2z"/></svg>
+            </button>
+        </header>
 
-        <!-- Tela de Perguntas -->
-        <div id="tela-perguntas" class="screen hidden">
-            <div class="progress-bar">
-                <div class="progress-fill" id="progress-fill"></div>
-            </div>
-            <div class="eixo-header">
-                <h2 id="eixo-titulo">EIXO: INTENÇÃO</h2>
-                <p id="eixo-descricao">Analisando a motivação por trás da ação...</p>
-            </div>
-            <div class="pergunta-container">
-                <div class="pergunta-numero" id="pergunta-numero">Questão 1</div>
-                <div class="pergunta-texto" id="pergunta-texto">Texto da pergunta aqui</div>
-                <div class="botoes-resposta">
-                    <button class="btn-resposta btn-sim" onclick="responder(true)">Sim</button>
-                    <button class="btn-resposta btn-nao" onclick="responder(false)">Não</button>
-                </div>
-            </div>
-        </div>
+        <main id="chat-messages" class="chat-messages-container">
+            <div class="chat-day-divider">HOJE</div>
 
-        <!-- Tela de Diagnóstico -->
-        <div id="tela-diagnostico" class="screen hidden">
-            <div class="diagnostico-header">
-                <h1>=== CONCLUSÃO DA ANÁLISE ===</h1>
-            </div>
-            <div class="pontuacao">
-                <div class="pontuacao-item">
-                    <span class="label">Gravidade Objetiva:</span>
-                    <span class="valor" id="gravidade-valor">0 pontos</span>
+            <div id="tela-inicial" class="screen">
+                <div class="message-bubble received intro-bubble">
+                    <h2>Vejo que busca clareza.</h2>
+                    <p>Sou Griffith. Diga-me o que ocorreu, e separaremos o peso real de seus atos do ruído que os cerca.</p>
+                    <span class="time-stamp">agora</span>
                 </div>
-                <div class="pontuacao-item">
-                    <span class="label">Ruído Contextual:</span>
-                    <span class="valor" id="ruido-valor">0 pontos</span>
+                <button class="chat-btn-option primary start-button" onclick="iniciarAvaliacao()">Iniciar avaliação</button>
+            </div>
+
+            <div id="tela-perguntas" class="screen hidden">
+                <div class="progress-wrapper" aria-label="Progresso da avaliação">
+                    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
                 </div>
-            </div>
-            <div id="alertas-container" class="alertas hidden">
-                <h3>⚠️  ALERTAS DE CONSISTÊNCIA:</h3>
-                <ul id="alertas-lista"></ul>
-            </div>
-            <div class="diagnostico-quadrante">
-                <div class="quadrante-emoji" id="quadrante-emoji">🔴</div>
-                <h2 id="quadrante-nome">PROBLEMA REAL</h2>
-            </div>
-            <div class="diagnostico-conteudo">
-                <div class="secao">
-                    <h3>Análise:</h3>
-                    <ul id="analise-lista"></ul>
+                <div class="eixo-header message-bubble received">
+                    <span class="eixo-label">Etapa da análise</span>
+                    <h2 id="eixo-titulo">EIXO: INTENÇÃO</h2>
+                    <p id="eixo-descricao">Analisando a motivação por trás da ação...</p>
+                    <span class="time-stamp">agora</span>
                 </div>
-                <div class="secao">
-                    <h3>Recomendação:</h3>
-                    <ul id="recomendacao-lista"></ul>
+                <div class="pergunta-container message-bubble received">
+                    <div class="pergunta-numero" id="pergunta-numero">Questão 1</div>
+                    <div class="pergunta-texto" id="pergunta-texto">Texto da pergunta aqui</div>
+                    <span class="time-stamp">agora</span>
+                </div>
+                <div class="botoes-resposta chat-action-buttons horizontal">
+                    <button class="btn-resposta btn-sim chat-btn-option primary" onclick="responder(true)">Sim</button>
+                    <button class="btn-resposta btn-nao chat-btn-option danger" onclick="responder(false)">Não</button>
                 </div>
             </div>
-            <button class="btn-primary" onclick="reiniciar()">Nova Avaliação</button>
+
+            <div id="tela-diagnostico" class="screen hidden">
+                <div class="diagnostico-header message-bubble received">
+                    <span class="eixo-label">Resultado</span>
+                    <h2>Meu veredito</h2>
+                    <span class="time-stamp">agora</span>
+                </div>
+                <div class="pontuacao message-bubble received">
+                    <div class="pontuacao-item"><span class="label">Gravidade objetiva</span><span class="valor" id="gravidade-valor">0 pontos</span></div>
+                    <div class="pontuacao-item"><span class="label">Ruído contextual</span><span class="valor" id="ruido-valor">0 pontos</span></div>
+                </div>
+                <div id="alertas-container" class="alertas message-bubble received hidden">
+                    <h3>⚠️ Alertas de consistência</h3><ul id="alertas-lista"></ul><span class="time-stamp">agora</span>
+                </div>
+                <div class="diagnostico-quadrante message-bubble received">
+                    <div class="quadrante-emoji" id="quadrante-emoji">🔴</div><h2 id="quadrante-nome">PROBLEMA REAL</h2><span class="time-stamp">agora</span>
+                </div>
+                <div class="diagnostico-conteudo">
+                    <div class="secao message-bubble received"><h3>O que enxergo</h3><ul id="analise-lista"></ul><span class="time-stamp">agora</span></div>
+                    <div class="secao message-bubble received"><h3>Seu próximo passo</h3><ul id="recomendacao-lista"></ul><span class="time-stamp">agora</span></div>
+                </div>
+                <button class="btn-primary chat-btn-option primary start-button" onclick="reiniciar()">Nova avaliação</button>
+            </div>
+        </main>
+
+        <footer class="chat-input-bar" aria-label="Área de mensagem">
+            <div class="input-container"><button class="input-icon-btn" type="button" aria-label="Emoji" tabindex="-1">☺</button><span class="input-placeholder">Responda usando os botões acima</span></div>
+            <span class="send-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg></span>
+        </footer>
+
+        <div id="info-modal" class="info-modal hidden" role="dialog" aria-modal="true" aria-labelledby="info-titulo">
+            <div class="info-card">
+                <div class="info-card-header">
+                    <h2 id="info-titulo">Uma palavra de Griffith</h2>
+                    <button type="button" class="icon-btn" onclick="fecharInfo()" aria-label="Fechar informações">×</button>
+                </div>
+                <p>Antes de decidir seu próximo movimento, considere os dois eixos que observo:</p>
+                <ul>
+                    <li><strong>Gravidade objetiva:</strong> intenção, contexto e danos causados.</li>
+                    <li><strong>Ruído contextual:</strong> o quanto a reação de terceiros pode estar baseada em emoção ou desproporção.</li>
+                </ul>
+                <p>Eu apenas exponho o tabuleiro. A decisão de mover a próxima peça sempre será sua.</p>
+                <button type="button" class="chat-btn-option primary" onclick="fecharInfo()">Entendi</button>
+            </div>
         </div>
     </div>
-
     <script src="app.js"></script>
 </body>
 </html>

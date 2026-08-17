@@ -103,83 +103,83 @@ const QUADRANTES = {
         emoji: '🔴',
         nome: 'PROBLEMA REAL',
         analise: [
-            'A ação tem gravidade objetiva significativa',
-            'A reação externa é racional e justificada',
-            'Há conflito genuíno que precisa ser resolvido'
+            'Seu ato deixou marcas que não podem ser ignoradas',
+            'A reação ao seu redor possui fundamento',
+            'Este é um conflito real; encará-lo é mais útil que fugir'
         ],
         recomendacao: [
-            'Reconheça o erro e busque reparação',
-            'Dialogue abertamente com as partes afetadas',
-            'Considere mudar o comportamento'
+            'Reconheça o dano e escolha como repará-lo',
+            'Fale com franqueza às pessoas afetadas',
+            'Mude a estratégia antes que o mesmo erro se repita'
         ]
     },
     PROBLEMA_SEM_CONFRONTO: {
         emoji: '🟠',
         nome: 'PROBLEMA SEM CONFRONTO',
         analise: [
-            'A ação tem gravidade objetiva significativa',
-            'Mas ainda não houve reação negativa',
-            'O impacto pode não ter sido percebido ou comunicado'
+            'Há um peso objetivo em sua ação',
+            'Por enquanto, ninguém o confrontou',
+            'Isso não significa que o impacto tenha desaparecido'
         ],
         recomendacao: [
-            'Considere se a ação precisa de reparação proativa',
-            'Esteja preparado para diálogo quando o assunto surgir',
-            'Avalie se vale a pena antecipar a comunicação'
+            'Decida se a reparação deve vir antes da cobrança',
+            'Prepare-se para conversar quando a questão emergir',
+            'Antecipar a verdade pode lhe devolver o controle'
         ]
     },
     PROBLEMA_MAL_COMUNICADO: {
         emoji: '🟠',
         nome: 'PROBLEMA MAL COMUNICADO',
         analise: [
-            'A ação tem gravidade objetiva, mas a reação é emocional/desproporcional',
-            'O problema real está sendo mascarado por ruído emocional',
-            'Ambos os lados precisam de calibração'
+            'Existe uma falha objetiva, embora a reação a amplifique',
+            'A emoção está escondendo o que realmente importa',
+            'Os dois lados precisam enxergar o quadro com precisão'
         ],
         recomendacao: [
-            'Reconheça o aspecto problemático da ação',
-            'Comunique-se de forma calma e objetiva',
-            'Separe o problema real da reação emocional'
+            'Assuma a parte que lhe cabe',
+            'Fale com calma; quem perde o controle entrega poder',
+            'Separe o dano concreto do espetáculo emocional'
         ]
     },
     DIVERGENCIA_VALORES: {
         emoji: '🔵',
         nome: 'DIVERGÊNCIA DE VALORES',
         analise: [
-            'A ação é objetivamente aceitável',
-            'Mas há desacordo genuíno sobre valores ou expectativas',
-            'Não é ciúme, é visão de mundo diferente'
+            'Seu ato não revela uma falha objetiva',
+            'Mas as visões de mundo em jogo não coincidem',
+            'Não é mero capricho: há valores diferentes em choque'
         ],
         recomendacao: [
-            'Dialogue para entender a perspectiva alheia',
-            'Negocie expectativas e limites',
-            'Considere se há espaço para compromisso'
+            'Ouça o que a outra pessoa considera inegociável',
+            'Definam limites antes do próximo conflito',
+            'Descubra se há espaço para uma aliança, não apenas concessões'
         ]
     },
     ACAO_ISENTA: {
         emoji: '🟢',
         nome: 'AÇÃO ISENTA',
         analise: [
-            'A ação não apresenta gravidade objetiva',
-            'Não há reação negativa a considerar',
-            'Nenhum indicador de problema identificado'
+            'Não encontro peso objetivo nesta escolha',
+            'Não há reação externa que exija atenção',
+            'O caminho está livre de um problema identificável'
         ],
         recomendacao: [
-            'A ação é saudável e não requer ajustes',
-            'Continue com autonomia e confiança'
+            'Não desperdice energia procurando culpa onde não existe',
+            'Siga adiante com autonomia e confiança'
         ]
     },
     RUIDO_SUBJETIVO: {
         emoji: '🟡',
         nome: 'RUÍDO SUBJETIVO',
         analise: [
-            'A ação é objetivamente aceitável',
-            'A reação negativa é puramente emocional e desproporcional',
-            'O desconforto vem da insegurança/posse do outro, não da ação'
+            'Sua escolha permanece objetivamente aceitável',
+            'A reação parece nascer de emoção e desproporção',
+            'O desconforto pertence mais ao medo alheio que ao seu ato'
         ],
         recomendacao: [
-            'Mantenha sua autonomia - a ação não é errada',
-            'Considere conversar sobre as inseguranças alheias',
-            'Não se culpe por escolhas saudáveis que o outro não tolera'
+            'Proteja sua autonomia; não há erro no que fez',
+            'Se desejar, converse sobre as inseguranças envolvidas',
+            'Não aceite culpa apenas porque alguém não tolera sua liberdade'
         ]
     }
 };
@@ -190,6 +190,7 @@ let respostas = new Map();
 let perguntaAtual = 0;
 let perguntasFiltradas = [];
 let eixoAtual = 0;
+let ultimoEixoExibido = null;
 
 const eixos = ['intencao', 'contexto', 'danos', 'reacao'];
 const nomesEixos = {
@@ -200,10 +201,10 @@ const nomesEixos = {
 };
 
 const descricoesEixos = {
-    'intencao': 'Analisando a motivação por trás da ação...',
-    'contexto': 'Analisando as circunstâncias e contexto da ação...',
-    'danos': 'Analisando os impactos e danos causados...',
-    'reacao': 'Analisando as reações externas...'
+    'intencao': 'Toda escolha começa por um desejo. Quero entender o seu.',
+    'contexto': 'Agora, observemos as regras e limites que cercavam esse movimento.',
+    'danos': 'Poder sem consequência é uma ilusão. Vamos medir o impacto.',
+    'reacao': 'Por fim, vamos separar uma reação legítima do medo dos outros.'
 };
 
 // === FUNÇÕES ===
@@ -215,10 +216,72 @@ function mostrarTela(telaId) {
     document.getElementById(telaId).classList.remove('hidden');
 }
 
+function rolarParaFim() {
+    const chat = document.getElementById('chat-messages');
+    chat.scrollTo({ top: chat.scrollHeight, behavior: 'smooth' });
+}
+
+function criarCarimbo() {
+    const carimbo = document.createElement('span');
+    carimbo.className = 'time-stamp';
+    carimbo.textContent = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    return carimbo;
+}
+
+function adicionarMensagemUsuario(texto) {
+    const bolha = document.createElement('div');
+    bolha.className = 'message-bubble sent';
+    bolha.textContent = texto;
+    bolha.appendChild(criarCarimbo());
+    document.getElementById('chat-messages').appendChild(bolha);
+    rolarParaFim();
+}
+
+function adicionarMensagemEixo(eixo) {
+    const bolha = document.createElement('div');
+    bolha.className = 'message-bubble received eixo-header';
+    const etiqueta = document.createElement('span');
+    etiqueta.className = 'eixo-label';
+    etiqueta.textContent = 'Etapa da análise';
+    const titulo = document.createElement('h2');
+    titulo.textContent = `EIXO: ${nomesEixos[eixo]}`;
+    const descricao = document.createElement('p');
+    descricao.textContent = descricoesEixos[eixo];
+    bolha.append(etiqueta, titulo, descricao, criarCarimbo());
+    document.getElementById('chat-messages').appendChild(bolha);
+}
+
+function adicionarPergunta(pergunta) {
+    const chat = document.getElementById('chat-messages');
+    const bolha = document.createElement('div');
+    bolha.className = 'message-bubble received pergunta-container';
+    const numero = document.createElement('div');
+    numero.className = 'pergunta-numero';
+    numero.textContent = `Questão ${perguntaAtual + 1} de ${perguntasFiltradas.length}`;
+    const texto = document.createElement('div');
+    texto.className = 'pergunta-texto';
+    texto.textContent = pergunta.texto;
+    bolha.append(numero, texto, criarCarimbo());
+
+    const botoes = document.createElement('div');
+    botoes.className = 'chat-action-buttons horizontal active-response-buttons';
+    [['Sim', true, 'primary'], ['Não', false, 'danger']].forEach(([rotulo, valor, estilo]) => {
+        const botao = document.createElement('button');
+        botao.type = 'button';
+        botao.className = `chat-btn-option ${estilo}`;
+        botao.textContent = rotulo;
+        botao.addEventListener('click', () => responder(valor));
+        botoes.appendChild(botao);
+    });
+    chat.append(bolha, botoes);
+    rolarParaFim();
+}
+
 function iniciarAvaliacao() {
     respostas = new Map();
     perguntaAtual = 0;
     eixoAtual = 0;
+    ultimoEixoExibido = null;
     perguntasFiltradas = [];
     
     // Filtrar perguntas válidas
@@ -227,7 +290,7 @@ function iniciarAvaliacao() {
         return true; // Será verificado dinamicamente
     });
     
-    mostrarTela('tela-perguntas');
+    document.querySelector('#tela-inicial .start-button').remove();
     mostrarPergunta();
 }
 
@@ -259,6 +322,12 @@ function mostrarPergunta() {
         // Mostrar pergunta
         document.getElementById('pergunta-numero').textContent = `Questão ${perguntaAtual + 1}`;
         document.getElementById('pergunta-texto').textContent = pergunta.texto;
+
+        if (ultimoEixoExibido !== eixoPergunta) {
+            adicionarMensagemEixo(eixoPergunta);
+            ultimoEixoExibido = eixoPergunta;
+        }
+        adicionarPergunta(pergunta);
         
         return;
     }
@@ -269,6 +338,8 @@ function mostrarPergunta() {
 
 function responder(valor) {
     const pergunta = perguntasFiltradas[perguntaAtual];
+    document.querySelector('.active-response-buttons')?.remove();
+    adicionarMensagemUsuario(valor ? 'Sim' : 'Não');
     respostas.set(pergunta.id, valor);
     
     // Se não há reação negativa, pular perguntas restantes do eixo
@@ -418,9 +489,20 @@ function calcularDiagnostico() {
         recomendacaoLista.appendChild(li);
     });
     
-    mostrarTela('tela-diagnostico');
+    const diagnostico = document.getElementById('tela-diagnostico');
+    document.getElementById('chat-messages').appendChild(diagnostico);
+    diagnostico.classList.remove('hidden');
+    rolarParaFim();
 }
 
 function reiniciar() {
-    mostrarTela('tela-inicial');
+    location.reload();
+}
+
+function mostrarInfo() {
+    document.getElementById('info-modal').classList.remove('hidden');
+}
+
+function fecharInfo() {
+    document.getElementById('info-modal').classList.add('hidden');
 }
