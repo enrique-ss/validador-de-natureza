@@ -126,7 +126,7 @@ const CONTRADICOES = [
     },
     {
         condicao: (r) => !r.get('outraPessoaSabia') && !r.get('violouConsentimento'),
-        aviso: 'Você indicou que a pessoa não sabia da situação real E que o consentimento não foi violado. Isso parece inconsistente — ausência de informação costuma implicar ausência de escolha.',
+        aviso: 'Você indicou que a pessoa não sabia da situação real E que o consentimento não foi violado. Isso parece inconsistente. Ausência de informação costuma implicar ausência de escolha.',
         penalidade: 1,
         eixo: 'gravidade'
     },
@@ -146,98 +146,98 @@ const CONTRADICOES = [
 
 const QUADRANTES = {
     PROBLEMA_REAL: {
-        emoji: '🔴',
-        nome: 'PROBLEMA REAL',
+        emoji: '',
+        nome: 'Há um problema real',
         analise: [
             'Seu ato deixou marcas que não podem ser ignoradas',
-            'A reação ao seu redor possui fundamento — não é apenas ruído',
-            'Este é um conflito real; encará-lo é mais útil do que fugir dele',
-            'Os fins não justificam automaticamente os meios quando o dano é concreto e verificável'
+            'A reação ao seu redor tem fundamento, não é apenas exagero',
+            'Este é um conflito real, encará-lo é melhor do que fugir',
+            'Os fins não justificam os meios quando o dano é concreto'
         ],
         recomendacao: [
-            'Reconheça o dano e escolha ativamente como repará-lo',
-            'Fale com franqueza às pessoas afetadas, sem minimizar',
-            'Mude a estratégia antes que o mesmo erro se repita',
-            'Separe reparação de justificativa: peça desculpas sem se defender ao mesmo tempo'
+            'Reconheça o dano e decida como repará-lo',
+            'Fale com franqueza às pessoas afetadas',
+            'Mude a estratégia antes que o erro se repita',
+            'Peça desculpas sem se defender ao mesmo tempo'
         ]
     },
     PROBLEMA_SEM_CONFRONTO: {
-        emoji: '🟠',
-        nome: 'PROBLEMA SEM CONFRONTO',
+        emoji: '',
+        nome: 'Problema sem confronto',
         analise: [
-            'Há um peso objetivo em sua ação, independente de quem sabe disso',
+            'Há um peso em sua ação, independente de quem sabe',
             'Por enquanto, ninguém o confrontou diretamente',
-            'Isso não significa que o impacto tenha desaparecido — só que está latente',
-            'Silêncio alheio não é o mesmo que ausência de dano'
+            'Isso não significa que o impacto desapareceu, está latente',
+            'Silêncio não é ausência de dano'
         ],
         recomendacao: [
             'Decida se a reparação deve vir antes da cobrança externa',
-            'Prepare-se para conversar quando a questão emergir',
-            'Antecipar a verdade costuma devolver o controle da narrativa a você',
-            'Avalie se adiar a conversa é prudência ou apenas evitação'
+            'Prepare-se para conversar quando a questão surgir',
+            'Antecipar a verdade devolve o controle da narrativa',
+            'Avalie se adiar é prudência ou apenas evitação'
         ]
     },
     PROBLEMA_MAL_COMUNICADO: {
-        emoji: '🟠',
-        nome: 'PROBLEMA MAL COMUNICADO',
+        emoji: '',
+        nome: 'Problema mal comunicado',
         analise: [
-            'Existe uma falha objetiva na ação, embora a reação a amplifique',
-            'A emoção está encobrindo o que de fato importa discutir',
-            'Os dois lados precisam enxergar o quadro com mais precisão',
-            'Uma reação desproporcional não anula o dano real que a originou'
+            'Existe uma falha na ação, embora a reação a amplifique',
+            'A emoção está encobrindo o que realmente importa',
+            'Os dois lados precisam enxergar o quadro com precisão',
+            'Reação desproporcional não anula o dano real'
         ],
         recomendacao: [
-            'Assuma a parte que objetivamente lhe cabe, sem tentar equilibrar com a emoção alheia',
-            'Fale com calma — quem perde o controle da conversa entrega poder à narrativa mais barulhenta',
-            'Separe o dano concreto do espetáculo emocional em torno dele',
-            'Se possível, proponha uma conversa fora do calor do momento'
+            'Assuma a parte que lhe cabe, sem equilibrar com a emoção alheia',
+            'Fale com calma, quem perde o controle entrega poder',
+            'Separe o dano concreto do espetáculo emocional',
+            'Proponha uma conversa fora do calor do momento'
         ]
     },
     DIVERGENCIA_VALORES: {
-        emoji: '🔵',
-        nome: 'DIVERGÊNCIA DE VALORES',
+        emoji: '',
+        nome: 'Visões de mundo diferentes',
         analise: [
-            'Seu ato não revela uma falha objetiva identificável',
-            'Mas as visões de mundo em jogo aqui não coincidem',
-            'Não é mero capricho: há valores genuinamente diferentes em choque',
-            'Reações fundamentadas em valores distintos merecem ser ouvidas, não descartadas'
+            'Seu ato não revela uma falha objetiva',
+            'Mas as visões de mundo aqui não coincidem',
+            'Há valores genuinamente diferentes em choque',
+            'Reações baseadas em valores distintos merecem ser ouvidas'
         ],
         recomendacao: [
-            'Ouça o que a outra pessoa considera inegociável, mesmo discordando',
-            'Definam limites explícitos antes do próximo ponto de atrito',
-            'Descubra se há espaço para uma aliança, e não apenas concessões unilaterais',
-            'Nomeie a divergência como tal — chamar isso de "erro" distorce o problema real'
+            'Ouça o que a outra pessoa considera inegociável',
+            'Definam limites explícitos antes do próximo atrito',
+            'Descubra se há espaço para acordo, não apenas concessões',
+            'Nomeie a divergência, chamar de erro distorce o problema'
         ]
     },
     ACAO_ISENTA: {
-        emoji: '🟢',
-        nome: 'AÇÃO ISENTA',
+        emoji: '',
+        nome: 'Não há problema',
         analise: [
-            'Não encontro peso objetivo relevante nesta escolha',
-            'Não há reação externa que exija sua atenção',
-            'O caminho está livre de um problema identificável',
-            'Ações neutras por natureza não precisam de justificativa retroativa'
+            'Não encontro peso relevante nesta escolha',
+            'Não há reação externa que exija atenção',
+            'O caminho está livre de problema identificável',
+            'Ações neutras não precisam de justificativa'
         ],
         recomendacao: [
-            'Não desperdice energia procurando culpa onde ela não existe',
+            'Não desperdice energia procurando culpa onde não existe',
             'Siga adiante com autonomia e confiança',
-            'Guarde essa clareza para quando a culpa alheia vier sem fundamento em outra ocasião'
+            'Guarde essa clareza para quando a culpa alheia vier sem fundamento'
         ]
     },
     RUIDO_SUBJETIVO: {
-        emoji: '🟡',
-        nome: 'RUÍDO SUBJETIVO',
+        emoji: '',
+        nome: 'Reação exagerada',
         analise: [
             'Sua escolha permanece objetivamente aceitável',
-            'A reação parece nascer de emoção e desproporção, não de dano real',
-            'O desconforto ao seu redor pertence mais ao medo alheio do que ao seu ato',
-            'Ceder aqui reforça que reações desproporcionais funcionam como controle'
+            'A reação parece nascer de emoção e desproporção',
+            'O desconforto pertence mais ao medo alheio do que ao seu ato',
+            'Ceder reforça que reações desproporcionais funcionam como controle'
         ],
         recomendacao: [
-            'Proteja sua autonomia — não há erro objetivo no que fez',
-            'Se desejar, converse sobre as inseguranças envolvidas, sem assumir culpa por elas',
-            'Não aceite culpa apenas porque alguém não tolera sua liberdade de escolha',
-            'Diferencie empatia (ouvir o desconforto) de concessão (mudar de comportamento sem motivo)'
+            'Proteja sua autonomia, não há erro no que fez',
+            'Converse sobre as inseguranças, sem assumir culpa',
+            'Não aceite culpa apenas porque alguém não tolera sua escolha',
+            'Diferencie empatia de concessão'
         ]
     }
 };
@@ -246,6 +246,8 @@ const QUADRANTES = {
 
 let respostas = new Map();
 let perguntaAtual = 0;
+let perguntaExibidaAtual = 0;
+let totalPerguntasFixo = 0;
 let perguntasFiltradas = [];
 let eixoAtual = 0;
 let ultimoEixoExibido = null;
@@ -259,9 +261,9 @@ const nomesEixos = {
 };
 
 const descricoesEixos = {
-    'intencao': 'Toda escolha começa por um desejo. Quero entender o seu — e se ele é isolado ou repetido.',
+    'intencao': 'Toda escolha começa por um desejo. Quero entender o seu e se ele é isolado ou repetido.',
     'contexto': 'Agora, observemos as regras, acordos e alternativas que cercavam esse movimento.',
-    'danos': 'Poder sem consequência é uma ilusão. Vamos medir o impacto — e se algo foi feito para reparar.',
+    'danos': 'Poder sem consequência é uma ilusão. Vamos medir o impacto e se algo foi feito para reparar.',
     'reacao': 'Por fim, vamos separar uma reação fundamentada do medo, do ciúme e da suposição alheia.'
 };
 
@@ -287,12 +289,8 @@ function condicaoAindaIndefinida(pergunta) {
 function contarTotalEstimado() {
     return PERGUNTAS.filter(p => {
         if (!p.condicao) return true;
-        if (condicaoAindaIndefinida(p)) {
-            // Ainda não sabemos — mantemos na contagem tentativa
-            if (typeof p.condicao === 'function') return true;
-            return true;
-        }
-        return avaliarCondicao(p.condicao);
+        // No início, assumimos que perguntas com condição podem aparecer
+        return true;
     }).length;
 }
 
@@ -366,12 +364,24 @@ function adicionarPergunta(pergunta, numeroAtual, totalEstimado) {
     rolarParaFim();
 }
 
+function contarTotalEstimado() {
+    return PERGUNTAS.filter(p => {
+        if (!p.condicao) return true;
+        // No início, assumimos que perguntas com condição podem aparecer
+        return true;
+    }).length;
+}
+
 function iniciarAvaliacao() {
     respostas = new Map();
     perguntaAtual = 0;
+    perguntaExibidaAtual = 0;
     eixoAtual = 0;
     ultimoEixoExibido = null;
     perguntasFiltradas = PERGUNTAS;
+    
+    // Calcular total fixo no início (estimativa do máximo possível)
+    totalPerguntasFixo = contarTotalEstimado();
 
     const botaoInicio = document.querySelector('#tela-inicial .start-button');
     if (botaoInicio) botaoInicio.remove();
@@ -400,24 +410,24 @@ function mostrarPergunta() {
             if (descEl) descEl.textContent = descricoesEixos[eixoPergunta];
         }
 
-        const totalEstimado = contarTotalEstimado();
-        const numeroAtual = perguntaAtual + 1;
+        perguntaExibidaAtual++;
+        const numeroAtual = perguntaExibidaAtual;
 
         // Atualizar progresso
-        const progresso = (numeroAtual / totalEstimado) * 100;
+        const progresso = (numeroAtual / totalPerguntasFixo) * 100;
         const progressEl = document.getElementById('progress-fill');
         if (progressEl) progressEl.style.width = `${Math.min(progresso, 100)}%`;
 
         const pergNumEl = document.getElementById('pergunta-numero');
         const pergTxtEl = document.getElementById('pergunta-texto');
-        if (pergNumEl) pergNumEl.textContent = `Questão ${numeroAtual}`;
+        if (pergNumEl) pergNumEl.textContent = `Questão ${numeroAtual} de ${totalPerguntasFixo}`;
         if (pergTxtEl) pergTxtEl.textContent = pergunta.texto;
 
         if (ultimoEixoExibido !== eixoPergunta) {
             adicionarMensagemEixo(eixoPergunta);
             ultimoEixoExibido = eixoPergunta;
         }
-        adicionarPergunta(pergunta, numeroAtual, totalEstimado);
+        adicionarPergunta(pergunta, numeroAtual, totalPerguntasFixo);
 
         return;
     }
@@ -475,7 +485,7 @@ function calcularEixos() {
         }
     }
 
-    // Nenhum dos dois eixos deve ficar negativo — pontuação é uma medida de peso, não um saldo
+    // Nenhum dos dois eixos deve ficar negativo. Pontuação é uma medida de peso, não um saldo
     return {
         gravidade: Math.max(0, gravidade),
         ruido: Math.max(0, ruido)
@@ -520,16 +530,16 @@ function classificarQuadrante(gravidade, ruido, haReacao) {
 
 function descreverIntensidadeGravidade(gravidade) {
     if (gravidade < 4) return null;
-    if (gravidade <= 7) return 'Grau: moderado — há responsabilidade real, mas ainda gerenciável.';
-    if (gravidade <= 13) return 'Grau: significativo — o impacto exige uma resposta ativa, não apenas reconhecimento.';
-    return 'Grau: severo — o acúmulo de fatores agravantes indica que isso não pode ser tratado como deslize pontual.';
+    if (gravidade <= 7) return 'Responsabilidade moderada, ainda dá para gerenciar.';
+    if (gravidade <= 13) return 'Impacto significativo, exige resposta ativa.';
+    return 'Situação severa, não é um deslize pontual.';
 }
 
 function descreverIntensidadeRuido(ruido, haReacao) {
     if (!haReacao) return null;
-    if (ruido >= 7) return 'Grau do ruído: alto — a reação parece guiada quase inteiramente por emoção, não por fato.';
-    if (ruido >= 3) return 'Grau do ruído: moderado — há tanto emoção quanto algum fundamento na reação.';
-    return 'Grau do ruído: baixo — a reação tem base concreta, mesmo que desconfortável de ouvir.';
+    if (ruido >= 7) return 'Reação muito emocional, sem fundamento real.';
+    if (ruido >= 3) return 'Mistura de emoção e algum fundamento.';
+    return 'Reação com base concreta.';
 }
 
 function calcularDiagnostico() {
@@ -544,8 +554,8 @@ function calcularDiagnostico() {
     // para que o alerta detectado realmente influencie o resultado final.
     const quadrante = classificarQuadrante(gravidadeTotal, ruidoTotal, haReacao);
 
-    document.getElementById('gravidade-valor').textContent = `${gravidadeTotal} pontos`;
-    document.getElementById('ruido-valor').textContent = `${ruidoTotal} pontos`;
+    document.getElementById('gravidade-valor').textContent = gravidadeTotal;
+    document.getElementById('ruido-valor').textContent = ruidoTotal;
 
     // Alertas de contradição
     const alertasContainer = document.getElementById('alertas-container');
@@ -564,7 +574,6 @@ function calcularDiagnostico() {
     }
 
     // Quadrante
-    document.getElementById('quadrante-emoji').textContent = quadrante.emoji;
     document.getElementById('quadrante-nome').textContent = quadrante.nome;
 
     // Análise (+ nota de intensidade, quando aplicável)
@@ -601,7 +610,17 @@ function calcularDiagnostico() {
 }
 
 function reiniciar() {
-    location.reload();
+    respostas = new Map();
+    perguntaAtual = 0;
+    perguntaExibidaAtual = 0;
+    totalPerguntasFixo = 0;
+    eixoAtual = 0;
+    ultimoEixoExibido = null;
+    perguntasFiltradas = PERGUNTAS;
+    
+    document.getElementById('tela-diagnostico').classList.add('hidden');
+    document.getElementById('chat-messages').innerHTML = '';
+    mostrarTela('tela-inicial');
 }
 
 function mostrarInfo() {

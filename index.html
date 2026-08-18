@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Griffith — Avaliador de Natureza</title>
+    <title>LOGOS</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -58,26 +58,25 @@
             </div>
 
             <div id="tela-diagnostico" class="screen hidden">
-                <div class="diagnostico-header message-bubble received">
-                    <span class="eixo-label">Resultado</span>
-                    <h2>Meu veredito</h2>
+                <div class="diagnostico-bubble message-bubble received">
+                    <h2 id="quadrante-nome">PROBLEMA REAL</h2>
+                    <p class="pontuacao-texto">
+                        Peso real: <span class="valor" id="gravidade-valor">0</span> | Ruído externo: <span class="valor" id="ruido-valor">0</span>
+                    </p>
+                    <div id="alertas-container" class="alertas hidden">
+                        <h3>Há algo que não fecha</h3><ul id="alertas-lista"></ul>
+                    </div>
+                    <div class="secao">
+                        <h3>O que vejo</h3>
+                        <ul id="analise-lista"></ul>
+                    </div>
+                    <div class="secao">
+                        <h3>Sugestão</h3>
+                        <ul id="recomendacao-lista"></ul>
+                    </div>
                     <span class="time-stamp">agora</span>
                 </div>
-                <div class="pontuacao message-bubble received">
-                    <div class="pontuacao-item"><span class="label">Gravidade objetiva</span><span class="valor" id="gravidade-valor">0 pontos</span></div>
-                    <div class="pontuacao-item"><span class="label">Ruído contextual</span><span class="valor" id="ruido-valor">0 pontos</span></div>
-                </div>
-                <div id="alertas-container" class="alertas message-bubble received hidden">
-                    <h3>⚠️ Alertas de consistência</h3><ul id="alertas-lista"></ul><span class="time-stamp">agora</span>
-                </div>
-                <div class="diagnostico-quadrante message-bubble received">
-                    <div class="quadrante-emoji" id="quadrante-emoji">🔴</div><h2 id="quadrante-nome">PROBLEMA REAL</h2><span class="time-stamp">agora</span>
-                </div>
-                <div class="diagnostico-conteudo">
-                    <div class="secao message-bubble received"><h3>O que enxergo</h3><ul id="analise-lista"></ul><span class="time-stamp">agora</span></div>
-                    <div class="secao message-bubble received"><h3>Seu próximo passo</h3><ul id="recomendacao-lista"></ul><span class="time-stamp">agora</span></div>
-                </div>
-                <button class="btn-primary chat-btn-option primary start-button" onclick="reiniciar()">Nova avaliação</button>
+                <button class="chat-btn-option primary start-button" onclick="reiniciar()">Começar de novo</button>
             </div>
         </main>
 
